@@ -1,0 +1,12 @@
+{
+  "colors": {
+    "canvas": "#f3f6fb",
+    "surface": "#ffffff",
+    "text": "#14213d",
+    "secondary": "#536381",
+    "action": "#264bd9",
+    "route": "#edf2ff"
+  },
+  "typography": { "interface": "system-ui, sans-serif" },
+  "shape": { "panelRadius": "16px", "controlRadius": "10px" }
+}

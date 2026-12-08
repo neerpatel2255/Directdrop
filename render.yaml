@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: directdrop
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 24.16.0
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: VITE_DEPLOY_TARGET
+        value: render
+      - key: VITE_ICE_TRANSPORT_POLICY
+        value: all

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+deploy/.env
+playwright-report/
+test-results/
+coverage/
+.impeccable/review/
+
+.qa-tmp/

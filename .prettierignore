@@ -1,0 +1,7 @@
+package-lock.json
+dist
+playwright-report
+test-results
+PLAN.md
+
+.qa-tmp/

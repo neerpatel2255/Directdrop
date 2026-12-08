@@ -1,0 +1,35 @@
+name: DirectDrop CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - run: npm run test:load
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check mobile performance and accessibility
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          npm run preview -w @directdrop/web >/tmp/directdrop-preview.log 2>&1 &
+          for attempt in {1..40}; do
+            if curl -fsS http://localhost:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npx --yes lighthouse@13.7.0 http://localhost:4173/ --quiet --only-categories=performance,accessibility,best-practices --output=json --output-path=/tmp/directdrop-lighthouse.json --chrome-flags="--headless --no-sandbox" --throttling.rttMs=70 --throttling.throughputKbps=8000
+          node e2e/check-lighthouse.mjs /tmp/directdrop-lighthouse.json
+          # The report checker enforces mobile scores and the fast-4G FCP budget.
