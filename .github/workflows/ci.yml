@@ -16,6 +16,12 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run build
       - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Start multicast DNS for WebKit pairing
+        run: |
+          # WebKit uses .local ICE candidates for direct peer connections.
+          sudo apt-get install -y avahi-daemon libnss-mdns
+          sudo systemctl start avahi-daemon.service
+          systemctl is-active avahi-daemon.service
       - run: npm run test:e2e
       - run: npm run test:load
       - uses: actions/setup-node@v4
